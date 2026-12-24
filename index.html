@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentenPe spin the wheel</title>
+<meta name="claude:search" content="A digital spin-the-wheel prize game for a RentenPe event booth. Press Spin and the five-colour wheel turns, slows and lands on one of five offers: ₹500 off on Pro Pass, ₹250 off in Rent Protect, ₹150 off on First Rent, a Surprise Gift, or Free Rent Agreement Service. It looks like the printed prize wheel, with ticking sound, a pointer and a result card. Also called a lucky wheel, prize wheel or wheel of fortune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: the printed wheel is the page. Wheel on the right at full height, a quiet control column on the left; stacks wheel-first on phones. */
+:root{
+  --bg:#F1F5EC; --ink:#13201E; --muted:#586964; --card:#FFFFFF; --line:#D6DFD2;
+  --btn-bg:#1F3B39; --btn-ink:#FFFFFF; --ring:#FFFFFF; --shadow:rgba(19,32,30,.22);
+  --w-green:#7FDB6E; --w-dark:#2B4B49; --w-teal:#2BA59A; --w-yellow:#DEDC8C; --w-orange:#E58A4B; --w-ink:#141A18;
+  --font:"Poppins","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0D1E1D; --ink:#EEF3EA; --muted:#9BAFA9; --card:#15302E; --line:#28453F; --btn-bg:#7FDB6E; --btn-ink:#0D1E1D; --shadow:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0D1E1D; --ink:#EEF3EA; --muted:#9BAFA9; --card:#15302E; --line:#28453F; --btn-bg:#7FDB6E; --btn-ink:#0D1E1D; --shadow:rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--w-teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{height:100%;display:grid;place-items:center;padding:clamp(20px,4vw,40px)}
+</style>
+<main class="app">
+
+<style>
+.stage{display:grid;place-items:center;min-width:0;width:100%}
+.wheel{position:relative;width:min(100%,720px,86vh);aspect-ratio:1}
+.wheel svg{display:block;width:100%;height:100%;filter:drop-shadow(0 18px 28px var(--shadow))}
+.wheel text{font-family:var(--font);text-anchor:middle}
+.wheel .big{font-weight:700;font-size:38px}
+.wheel .mid{font-weight:700;font-size:34px}
+.wheel .small{font-weight:400;font-size:15px}
+.pointer{position:absolute;left:50%;top:-1.5%;width:9%;margin-left:-4.5%;transform-origin:50% 12%;pointer-events:none;filter:drop-shadow(0 3px 4px var(--shadow))}
+.pointer svg{filter:none}
+.hub{position:absolute;left:50%;top:50%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:#FFFFFF;color:#13201E;font-weight:700;font-size:clamp(11px,2.4vw,17px);letter-spacing:.06em;box-shadow:0 2px 10px rgba(0,0,0,.28),inset 0 0 0 4px #13201E}
+.hub[disabled]{cursor:default}
+</style>
+  <section class="stage" aria-label="Prize wheel">
+    <div class="wheel" id="wheel">
+      <svg viewBox="-220 -220 440 440" role="img" aria-label="Prize wheel with five offers">
+        <circle r="210" fill="var(--ring)"/>
+        <g id="rotor">
+          <g>
+            <path d="M0 0L-117.56-161.8A200 200 0 0 1 117.56-161.8Z" fill="var(--w-green)"/>
+            <text class="big" y="-132" fill="var(--w-ink)">₹500 off</text>
+            <text class="small" y="-104" fill="var(--w-ink)">on Pro Pass</text>
+          </g>
+          <g transform="rotate(72)">
+            <path d="M0 0L-117.56-161.8A200 200 0 0 1 117.56-161.8Z" fill="var(--w-dark)"/>
+            <text class="big" y="-132" fill="#FFFFFF">₹250 off</text>
+            <text class="small" y="-104" fill="#FFFFFF">in Rent Protect</text>
+          </g>
+          <g transform="rotate(144)">
+            <path d="M0 0L-117.56-161.8A200 200 0 0 1 117.56-161.8Z" fill="var(--w-teal)"/>
+            <text class="big" y="-132" fill="var(--w-ink)">₹150 off</text>
+            <text class="small" y="-104" fill="var(--w-ink)">on First Rent</text>
+          </g>
+          <g transform="rotate(216)">
+            <path d="M0 0L-117.56-161.8A200 200 0 0 1 117.56-161.8Z" fill="var(--w-yellow)"/>
+            <text class="mid" y="-134" fill="var(--w-ink)">Surprise</text>
+            <text class="mid" y="-96" fill="var(--w-ink)">Gift</text>
+          </g>
+          <g transform="rotate(288)">
+            <path d="M0 0L-117.56-161.8A200 200 0 0 1 117.56-161.8Z" fill="var(--w-orange)"/>
+            <text class="big" y="-136" fill="#FFFFFF">Free</text>
+            <text class="small" y="-110" fill="#FFFFFF">Rent Agreement</text>
+            <text class="small" y="-91" fill="#FFFFFF">Service</text>
+          </g>
+        </g>
+      </svg>
+      <div class="pointer" id="pointer" aria-hidden="true">
+        <svg viewBox="0 0 40 52"><path d="M20 50L5 19A15 15 0 1 1 35 19Z" fill="#13201E" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="19" r="5" fill="#FFFFFF"/></svg>
+      </div>
+      <button class="hub" id="hubBtn" type="button" aria-label="Spin the wheel">SPIN</button>
+    </div>
+  </section>
+</main>
+
+<style>
+.overlay{position:fixed;inset:0;display:none;place-items:center;padding:16px;background:rgba(9,20,19,.62);z-index:10}
+.overlay.open{display:grid}
+.result{width:min(100%,420px);background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .32s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.86);opacity:0}to{transform:none;opacity:1}}
+.result .band{padding:34px 24px 30px;text-align:center}
+.result .eyebrow{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 6px}
+.result .prize{font-size:clamp(40px,11vw,56px);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+.result .prize-sub{font-size:20px;margin:6px 0 0}
+.result .actions{display:flex;gap:10px;padding:18px 20px 20px}
+.result .actions button{flex:1;border-radius:999px;padding:13px 16px;font-weight:600;font-size:16px}
+.result .again{border:0;background:var(--btn-bg);color:var(--btn-ink)}
+.result .close{background:none;border:1px solid var(--line);color:var(--ink)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:11}
+</style>
+<div class="overlay" id="overlay">
+  <div class="result" role="dialog" aria-modal="true" aria-labelledby="prizeTitle">
+    <div class="band" id="band">
+      <p class="eyebrow">You won</p>
+      <p class="prize" id="prizeTitle"></p>
+      <p class="prize-sub" id="prizeSub"></p>
+    </div>
+    <div class="actions">
+      <button class="close" id="closeBtn" type="button">Close</button>
+      <button class="again" id="againBtn" type="button">Spin again</button>
+    </div>
+  </div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+// Prizes, clockwise from the top of the wheel. Keep this order in step with the wedges drawn above.
+// Change a weight to make a prize land more or less often (all equal = 1 in 5 each; 0 = never).
+const PRIZES = [
+  { title: '₹500 off',      sub: 'on Pro Pass',            color: '#7FDB6E', ink: '#141A18', weight: 1 },
+  { title: '₹250 off',      sub: 'in Rent Protect',        color: '#2B4B49', ink: '#FFFFFF', weight: 1 },
+  { title: '₹150 off',      sub: 'on First Rent',          color: '#2BA59A', ink: '#141A18', weight: 1 },
+  { title: 'Surprise Gift', sub: '',                       color: '#DEDC8C', ink: '#141A18', weight: 1 },
+  { title: 'Free',          sub: 'Rent Agreement Service', color: '#E58A4B', ink: '#FFFFFF', weight: 1 }
+];
+const SEG = 360 / PRIZES.length;
+const $ = id => document.getElementById(id);
+const rotor = $('rotor'), pointer = $('pointer'), hubBtn = $('hubBtn'), overlay = $('overlay');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+let rot = 0, spinning = false, last = -1, soundOn = true, audio = null;
+
+function rand() {
+  try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; }
+  catch (e) { return Math.random(); }
+}
+function pick() {
+  const total = PRIZES.reduce((s, p) => s + p.weight, 0);
+  let r = rand() * total;
+  for (let i = 0; i < PRIZES.length; i++) { r -= PRIZES[i].weight; if (r < 0) return i; }
+  return PRIZES.length - 1;
+}
+const mod360 = d => ((d % 360) + 360) % 360;
+const draw = () => rotor.setAttribute('transform', 'rotate(' + rot.toFixed(3) + ')');
+
+/* Sound */
+function ensureAudio() {
+  if (audio || !soundOn) return;
+  try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio = null; }
+}
+function tone(freq, dur, gain, type, when) {
+  if (!audio || !soundOn) return;
+  try {
+    const t = audio.currentTime + (when || 0), o = audio.createOscillator(), g = audio.createGain();
+    o.type = type || 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + dur + 0.02);
+  } catch (e) {}
+}
+const tick = () => tone(1250, 0.045, 0.07, 'square');
+const chime = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.5, 0.12, 'triangle', i * 0.11));
+
+/* Spin */
+function spin() {
+  if (spinning) return;
+  closeResult(false);
+  spinning = true;
+  hubBtn.disabled = true;
+  ensureAudio();
+  if (audio && audio.state === 'suspended') audio.resume().catch(() => {});
+
+  const win = pick();
+  const jitter = (rand() - 0.5) * (SEG - 16);          // stop away from the wedge edges
+  const delta = mod360(-win * SEG + jitter - mod360(rot));
+  const from = rot, to = rot + 360 * (5 + Math.floor(rand() * 3)) + delta;
+  const dur = reduced.matches ? 0 : 5200 + rand() * 900;
+  const t0 = performance.now();
+  let lastSeg = Math.floor((from + SEG / 2) / SEG), kick = 0;
+
+  function frame(now) {
+    const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+    rot = from + (to - from) * (1 - Math.pow(1 - t, 4));
+    draw();
+    const seg = Math.floor((rot + SEG / 2) / SEG);
+    if (seg !== lastSeg) { lastSeg = seg; kick = 1; tick(); }
+    kick *= 0.82;
+    pointer.style.transform = 'rotate(' + (-kick * 18).toFixed(2) + 'deg)';
+    if (t < 1) requestAnimationFrame(frame); else finish();
+  }
+  requestAnimationFrame(frame);
+}
+
+function finish() {
+  rot = mod360(rot); draw();
+  pointer.style.transform = '';
+  spinning = false;
+  hubBtn.disabled = false;
+  last = Math.round(mod360(-rot) / SEG) % PRIZES.length;      // read the wedge under the pointer
+  openResult();
+  chime();
+  if (!reduced.matches) burst();
+}
+
+/* Result card */
+function openResult() {
+  const p = PRIZES[last];
+  $('band').style.background = p.color; $('band').style.color = p.ink;
+  $('prizeTitle').textContent = p.title;
+  $('prizeSub').textContent = p.sub; $('prizeSub').style.display = p.sub ? '' : 'none';
+  overlay.classList.add('open');
+  $('againBtn').focus();
+}
+function closeResult(refocus) {
+  if (!overlay.classList.contains('open')) return;
+  overlay.classList.remove('open');
+  if (refocus !== false) hubBtn.focus();
+}
+$('closeBtn').addEventListener('click', () => closeResult());
+$('againBtn').addEventListener('click', spin);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeResult(); });
+addEventListener('keydown', e => {
+  if (!overlay.classList.contains('open')) return;
+  if (e.key === 'Escape') closeResult();
+  if (e.key === 'Tab') {                                   // keep focus inside the card
+    const a = $('closeBtn'), b = $('againBtn');
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); }
+    else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
+  }
+});
+hubBtn.addEventListener('click', spin);
+
+/* Confetti in the wheel's own colours */
+function burst() {
+  const c = $('confetti'), ctx = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+  const W = c.width = innerWidth * dpr, H = c.height = innerHeight * dpr;
+  const cols = PRIZES.map(p => p.color).concat('#FFFFFF');
+  const bits = Array.from({ length: 110 }, () => {
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = (7 + Math.random() * 11) * dpr;
+    return { x: W / 2, y: H * 0.42, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: (6 + Math.random() * 7) * dpr,
+             h: (4 + Math.random() * 5) * dpr, r: Math.random() * 6.3, vr: (Math.random() - 0.5) * 0.4, c: cols[Math.floor(Math.random() * cols.length)] };
+  });
+  const t0 = performance.now();
+  (function step(now) {
+    const age = (now - t0) / 2400;
+    ctx.clearRect(0, 0, W, H);
+    if (age >= 1) return;
+    ctx.globalAlpha = age > 0.7 ? (1 - age) / 0.3 : 1;
+    for (const b of bits) {
+      b.vy += 0.32 * dpr; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.restore();
+    }
+    requestAnimationFrame(step);
+  })(t0);
+}
+
+/* Boot: restore where the wheel last stopped if the page is reloaded by a new version */
+function start(d) {
+  if (d && typeof d.rot === 'number') { rot = d.rot; draw(); }
+  if (d && typeof d.last === 'number' && d.last >= 0 && d.last < PRIZES.length) last = d.last;
+}
+window.claude?.hot?.snapshot?.(() => ({ rot: mod360(rot), last }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
